@@ -1,0 +1,36 @@
+include: package:very_good_analysis/analysis_options.yaml
+
+formatter:
+  page_width: 80
+  trailing_commas: preserve
+
+analyzer:
+  exclude:
+    - build/**
+    - example/**
+    - "**/*.g.dart"
+  language:
+    strict-casts: true
+    strict-inference: true
+    strict-raw-types: true
+  errors:
+    missing_required_param: error
+    experimental_member_use: ignore
+    missing_return: error
+    invalid_use_of_protected_member: error
+    invalid_use_of_visible_for_testing_member: error
+    dead_code: error
+    unused_import: error
+    unused_local_variable: error
+    unused_element: error
+    unused_field: error
+    unnecessary_null_comparison: error
+    unawaited_futures: error
+    avoid_print: error
+    todo: ignore
+    diagnostic_describe_all_properties: ignore
+    always_put_control_body_on_new_line: ignore
+    avoid_catches_without_on_clauses: ignore
+    prefer_expression_function_bodies: ignore
+    unsafe_variance: ignore
+    lines_longer_than_80_chars: ignore

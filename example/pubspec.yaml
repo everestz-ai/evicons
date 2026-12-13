@@ -1,0 +1,24 @@
+name: evicons_example
+description: A demo app for the evicons package.
+
+publish_to: none
+
+version: 1.0.0
+
+environment:
+  sdk: ^3.14.0
+  flutter: ">=3.44.0"
+
+dependencies:
+  evicons:
+    path: ../
+  flutter:
+    sdk: flutter
+  material_ui: ^1.1.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+flutter:
+  uses-material-design: true

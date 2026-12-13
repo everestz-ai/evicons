@@ -1,0 +1,7 @@
+analyzer:
+  exclude:
+    - "**/*.g.dart"
+    - build/**
+    - web/**
+  errors:
+    public_member_api_docs: ignore
