@@ -60,13 +60,12 @@ void main() {
     await tester.pumpWidget(tree(MaterialIcons.folder));
     expect(tester.widget<RawImage>(find.byType(RawImage)).image, isNotNull);
 
-    // Same widget position, new icon: state updates in place.
     await tester.pumpWidget(tree(MaterialIcons.git));
     await tester.pump();
     expect(tester.widget<RawImage>(find.byType(RawImage)).image, isNotNull);
 
-    // Switching back must still paint: the first widget's disposal of its
-    // clone must not have disposed the cache-owned image.
+    // Back to the first icon: its widget disposing its clone must not
+    // have disposed the cache-owned image.
     await tester.pumpWidget(tree(MaterialIcons.folder));
     await tester.pump();
     final image = tester.widget<RawImage>(find.byType(RawImage)).image;
@@ -101,7 +100,7 @@ void main() {
   testWidgets('unmounting while loading does not setState after dispose', (
     tester,
   ) async {
-    // MaterialIcons.python is not loaded by any other test in this file.
+    // Not loaded by any other test in this file.
     await tester.pumpWidget(const Center(child: EvIcon(MaterialIcons.python)));
     expect(tester.widget<RawImage>(find.byType(RawImage)).image, isNull);
 

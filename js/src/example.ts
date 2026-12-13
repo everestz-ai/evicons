@@ -7,7 +7,7 @@ function toFlutterExample(iconIds: string[]) {
 // dart format off
 import 'package:evicons/evicons.dart';
 
-/// Every icon in [MaterialIcons] order, for the example app's grid.
+/// All icons, for the example grid.
 const allIcons = [
   ${iconIds.map((iconId) => `${toFlutterMaterialIconsValue(iconId)}`).join(",\n  ")}
 ];

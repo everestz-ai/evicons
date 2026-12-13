@@ -1,4 +1,4 @@
-// Dart identifiers cannot start with a digit, so prefix those names.
+// Digit-leading ids get a num_ prefix, as in icon.ts.
 function toFlutterVariableName(iconId: string) {
   const name = iconId.replace(/-/g, "_");
   return /^\d/.test(name) ? `num_${name}` : name;

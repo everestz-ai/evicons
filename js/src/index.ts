@@ -9,8 +9,7 @@ import { generateFlutterLanguageId } from "./language_id";
 
 const manifest = generateManifest();
 
-// This file is at <flutterWorkspace>/js/src/index.ts, regardless of the
-// current working directory the script is launched from.
+// Anchor paths to this file, not the cwd.
 const jsDir = join(import.meta.dir, "..");
 const flutterWorkspacePath = join(jsDir, "..");
 

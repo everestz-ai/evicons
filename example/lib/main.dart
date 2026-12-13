@@ -4,12 +4,10 @@ import 'package:material_ui/material_ui.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  // Warm the cache before the icons are first shown.
   await EvIconCache.instance.preload(EvIconCache.common);
   runApp(const ExampleApp());
 }
 
-/// Root widget of the demo app.
 class ExampleApp extends StatelessWidget {
   const new({super.key});
 
@@ -19,7 +17,6 @@ class ExampleApp extends StatelessWidget {
   }
 }
 
-/// Home screen with the two demo tabs.
 class DemoHome extends StatelessWidget {
   const new({super.key});
 
@@ -43,7 +40,6 @@ class DemoHome extends StatelessWidget {
   }
 }
 
-/// `(name, isExpanded)` pairs shown as folder rows.
 const _folders = <(String, bool)>[
   ('lib', true),
   ('src', false),
@@ -53,7 +49,6 @@ const _folders = <(String, bool)>[
   ('.github', true),
 ];
 
-/// File names shown as file rows, one per icon kind.
 const _files = <String>[
   'main.dart',
   'pubspec.yaml',
@@ -71,7 +66,6 @@ const _files = <String>[
   'notes.txt',
 ];
 
-/// File-tree rows resolved with [directoryToIcon] and [fileToIcon].
 class FilesPage extends StatelessWidget {
   const new({super.key});
 
@@ -99,7 +93,6 @@ class FilesPage extends StatelessWidget {
   }
 }
 
-/// Small grey label separating the folder and file sections.
 class _SectionHeader extends StatelessWidget {
   const new(this.label);
 
@@ -114,7 +107,6 @@ class _SectionHeader extends StatelessWidget {
   }
 }
 
-/// Grid of every icon in the package.
 class AllIconsPage extends StatelessWidget {
   const new({super.key});
 

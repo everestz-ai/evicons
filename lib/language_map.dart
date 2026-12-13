@@ -1,9 +1,8 @@
 import 'package:evicons/language_id.g.dart';
 
-/// Internal: maps exact filenames (without extension) to VS Code
-/// language IDs, used by 'fileToIcon' as its last resolution step.
+/// Exact filename (no extension) -> language id, for fileToIcon.
 const Map<String, VSCodeLanguageId> filenameToLanguageId = {
-  // Git files
+  // Git
   'gitignore': VSCodeLanguageId.ignore,
   '.gitignore': VSCodeLanguageId.ignore,
   'gitattributes': VSCodeLanguageId.ignore,
@@ -11,7 +10,7 @@ const Map<String, VSCodeLanguageId> filenameToLanguageId = {
   'git_commit_editmsg': VSCodeLanguageId.git_commit,
   'git_rebase_todo': VSCodeLanguageId.git_rebase,
 
-  // Build and config files
+  // Build/config
   'dockerfile': VSCodeLanguageId.dockerfile,
   'docker-compose.yml': VSCodeLanguageId.dockercompose,
   'docker-compose.yaml': VSCodeLanguageId.dockercompose,
@@ -24,7 +23,7 @@ const Map<String, VSCodeLanguageId> filenameToLanguageId = {
   '.editorconfig': VSCodeLanguageId.editorconfig,
   'jenkinsfile': VSCodeLanguageId.groovy,
 
-  // Ruby files
+  // Ruby tooling
   'vagrantfile': VSCodeLanguageId.ruby,
   'rakefile': VSCodeLanguageId.ruby,
   'gemfile': VSCodeLanguageId.ruby,
@@ -38,7 +37,7 @@ const Map<String, VSCodeLanguageId> filenameToLanguageId = {
   'snapfile': VSCodeLanguageId.ruby,
   'gymfile': VSCodeLanguageId.ruby,
 
-  // Shell config files
+  // Shell rc files
   '.bashrc': VSCodeLanguageId.shellscript,
   '.zshrc': VSCodeLanguageId.shellscript,
   '.bash_profile': VSCodeLanguageId.shellscript,
@@ -47,14 +46,14 @@ const Map<String, VSCodeLanguageId> filenameToLanguageId = {
   '.bash_aliases': VSCodeLanguageId.shellscript,
   '.zsh_aliases': VSCodeLanguageId.shellscript,
 
-  // Environment files
+  // Env files
   '.env': VSCodeLanguageId.properties,
   '.env.local': VSCodeLanguageId.properties,
   '.env.development': VSCodeLanguageId.properties,
   '.env.production': VSCodeLanguageId.properties,
   '.env.test': VSCodeLanguageId.properties,
 
-  // Documentation
+  // Docs
   'readme': VSCodeLanguageId.markdown,
   'readme.txt': VSCodeLanguageId.markdown,
   'changelog': VSCodeLanguageId.markdown,
@@ -64,19 +63,18 @@ const Map<String, VSCodeLanguageId> filenameToLanguageId = {
   'authors': VSCodeLanguageId.plaintext,
   'contributors': VSCodeLanguageId.plaintext,
 
-  // SSH config
+  // SSH
   'ssh_config': VSCodeLanguageId.ssh_config,
   'sshd_config': VSCodeLanguageId.ssh_config,
   '.ssh/config': VSCodeLanguageId.ssh_config,
 
-  // Hosts file
+  // Hosts
   'hosts': VSCodeLanguageId.hosts,
 };
 
-/// Internal: maps file extensions (with leading dot) to VS Code
-/// language IDs, used by 'fileToIcon' as its last resolution step.
+/// Extension (with dot) -> language id, for fileToIcon.
 const Map<String, VSCodeLanguageId> extensionToLanguageId = {
-  // Programming languages
+  // Languages
   '.py': VSCodeLanguageId.python,
   '.pyw': VSCodeLanguageId.python,
   '.pyi': VSCodeLanguageId.python,
@@ -198,7 +196,7 @@ const Map<String, VSCodeLanguageId> extensionToLanguageId = {
   '.gp': VSCodeLanguageId.gnuplot,
   '.gnuplot': VSCodeLanguageId.gnuplot,
 
-  // Web technologies
+  // Web
   '.html': VSCodeLanguageId.html,
   '.htm': VSCodeLanguageId.html,
   '.css': VSCodeLanguageId.css,
@@ -227,7 +225,7 @@ const Map<String, VSCodeLanguageId> extensionToLanguageId = {
   '.j2': VSCodeLanguageId.jinja,
   '.razor': VSCodeLanguageId.razor,
 
-  // Data formats
+  // Data
   '.json': VSCodeLanguageId.json,
   '.jsonc': VSCodeLanguageId.jsonc,
   '.json5': VSCodeLanguageId.json5,
@@ -252,7 +250,7 @@ const Map<String, VSCodeLanguageId> extensionToLanguageId = {
   '.graphql': VSCodeLanguageId.graphql,
   '.gql': VSCodeLanguageId.graphql,
 
-  // Shell and scripts
+  // Shell
   '.sh': VSCodeLanguageId.shellscript,
   '.bash': VSCodeLanguageId.shellscript,
   '.zsh': VSCodeLanguageId.shellscript,
@@ -267,7 +265,7 @@ const Map<String, VSCodeLanguageId> extensionToLanguageId = {
   '.psd1': VSCodeLanguageId.powershell,
   '.awk': VSCodeLanguageId.awk,
 
-  // Documentation
+  // Docs
   '.md': VSCodeLanguageId.markdown,
   '.markdown': VSCodeLanguageId.markdown,
   '.mdown': VSCodeLanguageId.markdown,
@@ -287,7 +285,7 @@ const Map<String, VSCodeLanguageId> extensionToLanguageId = {
   '.rst': VSCodeLanguageId.plaintext,
   '.txt': VSCodeLanguageId.plaintext,
 
-  // Specialized formats
+  // Other formats
   '.sql': VSCodeLanguageId.sql,
   '.kql': VSCodeLanguageId.kql,
   '.diff': VSCodeLanguageId.diff,

@@ -1,9 +1,5 @@
-// Captures the README preview images through the real EvIcon pipeline.
-//
-// Run from the package root:
+// Regenerates doc/preview-*.png:
 //   flutter test tool/preview/preview_test.dart --update-goldens
-//
-// The PNGs land in doc/preview-files.png and doc/preview-icons.png.
 import 'dart:io';
 
 import 'package:evicons/evicons.dart';
@@ -198,17 +194,13 @@ class _Header extends StatelessWidget {
   }
 }
 
-/// Loads a real font for the capture.
-///
-/// `flutter test` otherwise renders text in the Ahem test font (one box
-/// per glyph). Roboto ships with the Flutter SDK under
-/// `bin/cache/artifacts/material_fonts/`; fall back to common system
-/// fonts so the tool still works outside a standard SDK layout.
+/// Loads Roboto (SDK-bundled, else system fonts): `flutter test`
+/// otherwise renders text as Ahem boxes.
 Future<void> _loadPreviewFont() async {
   final candidates = <String>[
     if (Platform.environment['FLUTTER_ROOT'] case final root?)
       '$root/bin/cache/artifacts/material_fonts/Roboto-Regular.ttf',
-    // resolvedExecutable is .../bin/cache/artifacts/engine/<os>/flutter_tester
+    // .../bin/cache/artifacts/engine/<os>/flutter_tester -> SDK root.
     '${File(Platform.resolvedExecutable).parent.parent.parent.parent.parent.path}/bin/cache/artifacts/material_fonts/Roboto-Regular.ttf',
     'C:/flutter/bin/cache/artifacts/material_fonts/Roboto-Regular.ttf',
     'C:/Windows/Fonts/arial.ttf',

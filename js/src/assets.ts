@@ -20,9 +20,8 @@ export async function updateAssets(assetsPaths: string[], destPath: string) {
   await copyAssets(assetsPaths, destPath);
 }
 
-// Runs vector_graphics_compiler (a dev dependency of the root package)
-// over every SVG in inputDir. The flag variants below disable the
-// optimizations that can change rendering, matching upstream output.
+// vector_graphics_compiler over inputDir; --no-optimize-* flags keep
+// output faithful to the source SVGs.
 async function runVectorGraphicsCompiler(
   inputDir: string,
   outputDir: string,

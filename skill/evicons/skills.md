@@ -1,34 +1,36 @@
-# evicons — using evicons in a Flutter app
+---
+name: evicons-using
+description: >-
+  Use when adding or fixing Material Icon Theme file/folder icons in a
+  Flutter app with the evicons package: EvIcon, MaterialIcons,
+  fileToIcon, directoryToIcon, or EvIconCache preloading.
+---
 
-Use this skill whenever a task involves file-tree or folder/file icons
-in Flutter: showing an icon for a file or folder name, picking a
-Material Icon Theme icon by name, or fixing icons that pop in late,
-render blank, or are missing. It covers consuming `evicons` only —
-not maintaining or regenerating the package.
+# evicons — end-user guide
 
-## Requirements
+For app code consuming `evicons` in Flutter. Covers setup, showing
+icons, and the mistakes that cause blank, late, or wrong icons.
 
-- Dart `^3.14.0`, Flutter `>=3.44.0`.
-- The package itself depends on `vector_graphics`; icons ship as
-  `.vec` assets inside the package. Do not add asset entries for
-  evicons in the app's own `pubspec.yaml`.
-
-## Installation
+## Install
 
 ```yaml
 dependencies:
   evicons: ^0.1.0
 ```
 
+Requires Dart `^3.14.0`, Flutter `>=3.44.0`. Nothing else to configure:
+the package ships its own `.vec` assets — never add evicons assets to
+the app's `pubspec.yaml`, and never pass asset paths to the API.
+
 ```dart
 import 'package:evicons/evicons.dart';
 ```
 
-## Canonical setup — always preload first
+## Setup: preload once, before the first frame
 
-Always warm the cache once at startup, before the first frame. Without
-this, every icon reserves an empty box and pops in a frame or more
-later — the most common evicons bug.
+Always do this in `main()`. Skipping it is the #1 cause of icons
+popping in a frame late (uncached icons reserve an empty box, then
+appear once decoded).
 
 ```dart
 Future<void> main() async {
@@ -38,76 +40,73 @@ Future<void> main() async {
 }
 ```
 
-`EvIconCache.common` is the set a file tree shows first (generic file,
-collapsed/expanded/root folders). For other known first-screen icons,
-preload an explicit list instead of loading icons one by one from
-widgets:
+- `EvIconCache.common` = generic file + collapsed/expanded/root folder.
+- For other first-screen icons, preload them explicitly, in bulk:
 
-```dart
-await EvIconCache.instance.preload([
-  ...EvIconCache.common,
-  fileToIcon('main.dart'),
-  MaterialIcons.git,
-]);
-```
+  ```dart
+  await EvIconCache.instance.preload([
+    ...EvIconCache.common,
+    fileToIcon('main.dart'),
+    MaterialIcons.git,
+  ]);
+  ```
 
-Do not preload all 1,261 icons — that delays startup for icons the
-user may never see. `EvIcon` loads anything uncached automatically;
-preloading only removes the first-frame gap.
+- Do **not** preload all 1,261 icons, and do not call
+  `load`/`preload` per-icon inside `build`. Uncached icons load
+  automatically; preloading only removes the first-frame gap.
 
-## Showing icons
+## Show an icon: pick by what you have
 
-### By file or folder name (the file-tree case — prefer this)
+| You have | Use |
+| --- | --- |
+| A file name | `EvIcon(fileToIcon(name))` |
+| A folder name | `EvIcon(directoryToIcon(name, isExpanded: expanded))` |
+| A specific icon | `EvIcon(MaterialIcons.<name>)` |
 
 ```dart
 EvIcon(fileToIcon('main.dart'));
 EvIcon(directoryToIcon('lib', isExpanded: true));
 EvIcon(directoryToIcon('/')); // root folder
-```
-
-Resolution rules to rely on:
-
-- `fileToIcon`: exact file name → longest known extension → language.
-  Case-insensitive (`Main.DART` = `main.dart`; `README.md` differs
-  from `notes.md`; `a.d.ts` differs from `a.ts`). Unknown names fall
-  back to the generic file icon.
-- `directoryToIcon`: case-insensitive folder name; pass
-  `isExpanded: true` for expanded rows. `'/'` is the root folder.
-  Unknown names fall back to the generic folder icon.
-
-### By icon name (a specific known icon)
-
-```dart
 EvIcon(MaterialIcons.git, size: 18);
-EvIcon(MaterialIcons.dart);
 ```
 
-- `MaterialIcons` holds all 1,261 icons as typed constants. Names are
-  the upstream icon id with `-` replaced by `_` (`folder-open` →
-  `folder_open`).
-- Ids starting with a digit are prefixed with `num_`: the `3d` icon
-  is `MaterialIcons.num_3d`, never `MaterialIcons.3d`.
-- Never guess a constant name. Check IDE completion or the API docs
-  for `MaterialIcons.` first; if a name does not exist, the icon is
-  not in the 5.41.0 icon set this package ships.
-- The common type is `AssetBytesLoader` (re-exported by evicons).
-  `EvIcon`, `fileToIcon`, `directoryToIcon`, and `EvIconCache` all
-  speak in that type — do not wrap icons in `Image.asset`, pass file
-  paths, or use `VectorGraphic` directly.
+Rules:
 
-### Sizing
+- `fileToIcon` matches **case-insensitively**: exact name first
+  (`README.md` → README icon, not the generic markdown one), then
+  longest extension (`.d.ts` beats `.ts`), then language. Unknown →
+  generic file icon.
+- `directoryToIcon` matches case-insensitively; pass
+  `isExpanded: true` for expanded rows; `'/'` is the root folder.
+  Unknown → generic folder (expanded variant when requested).
+- Never swap the resolvers: `fileToIcon` for folders or
+  `directoryToIcon` for files returns the wrong fallback family.
+
+## Finding the right `MaterialIcons` constant
+
+- Names are the upstream id with `-` → `_` (`folder-open` →
+  `folder_open`).
+- Digit-leading ids get a `num_` prefix: `3d` → `MaterialIcons.num_3d`.
+- Never guess names (`MaterialIcons.github`, `MaterialIcons.folderOpen`
+  do not exist). Use IDE completion on `MaterialIcons.` or the API
+  docs. If a constant does not exist, that icon is not in the shipped
+  5.41.0 set — fall back to a resolver result instead of inventing one.
+- The shared type is `AssetBytesLoader` (re-exported by evicons).
+  `EvIcon` takes a constant or resolver result — never a string path,
+  and never wrap it in `Image.asset`/`VectorGraphic`.
+
+## Sizing
 
 ```dart
-EvIcon(icon);                 // IconTheme size, else 24
-EvIcon(icon, size: 18);       // explicit logical pixels, square
+EvIcon(icon, size: 22); // square, logical pixels — prefer explicit
+EvIcon(icon);           // ambient IconTheme size, else 24
 ```
 
-Always pass an explicit `size` inside dense rows (list tiles,
-toolbars) instead of inheriting whatever the ambient `IconTheme`
-happens to be. Icons rasterize once per pixel size, so mixing many
-sizes of the same icon multiplies cache entries.
+Pass explicit `size` in rows/toolbars instead of inheriting the
+ambient theme. Reuse few sizes per icon: rasterization is cached per
+pixel size.
 
-### File-tree rows (the standard pattern)
+## Standard file-tree pattern
 
 ```dart
 ListView(
@@ -129,36 +128,25 @@ ListView(
 )
 ```
 
-## Cache behavior worth knowing
+`EvIcon` is decorative (no semantics). Wrap it in `Semantics` when a
+screen reader should announce it.
 
-- `EvIconCache.instance.load(icon)` decodes one icon;
-  `preload(iterable)` decodes many in parallel. Both are safe to call
-  repeatedly — cached or in-flight icons are not decoded twice.
-- Decoded icons survive widget unmount (LRU-bounded: 512 pictures /
-  1024 rasterized images). Scrolling or collapsing a tree never
-  re-decodes. There is nothing to dispose and no cache to clear in
-  app code.
-- A failed load is reported via `FlutterError` and never retried.
-  If an icon stays blank, check the error report first instead of
-  adding retry loops.
-- `EvIconCache.instance.image(icon, pixels)` returns a **cache-owned**
-  image: never dispose it, and generally do not call it from app code
-  at all — `EvIcon` handles cloning and disposal internally. Avoid
-  calling `load`/`preload` from inside `build` in a loop; preload in
-  bulk at startup or when a screen's contents become known.
+## Cache rules
 
-## Bundle size — set expectations correctly
-
-All 1,261 icons (~1.3 MB of `.vec` assets) ship in the app bundle
-whenever evicons is a dependency. Flutter does not tree-shake package
-assets and there is no per-icon opt-in. Do not promise users that
-unused icons can be removed, and do not hand-copy individual `.vec`
-files into the app to work around this.
+- `EvIconCache.instance.load(icon)` / `.preload(icons)`: idempotent,
+  parallel, safe to repeat. Icons survive widget unmount (LRU: 512
+  pictures / 1024 images) — scrolling never re-decodes. Nothing to
+  dispose or clear in app code.
+- Failed loads are reported via `FlutterError` and **never retried**.
+  Blank icon → read the error report; do not add retry loops.
+- `EvIconCache.instance.image(icon, pixels)` returns a cache-owned
+  image: never dispose it, and normally never call it — `EvIcon`
+  clones/disposes correctly internally.
 
 ## Widget tests
 
-Icon loading is real async asset work, so widget tests must preload
-inside `tester.runAsync` — the pattern the package's own tests use:
+Preload inside `tester.runAsync` (asset loading is real async work;
+fake-async time leaves images null otherwise):
 
 ```dart
 testWidgets('icon paints', (tester) async {
@@ -171,26 +159,17 @@ testWidgets('icon paints', (tester) async {
 });
 ```
 
-Without `runAsync`, asset loading stays pending in fake-async test
-time and images come back null.
+## Troubleshooting
 
-## Common mistakes
-
-- **Forgetting to preload** — icons pop in late. Fix: preload in
-  `main()` (above), not in `initState` of the first screen.
-- **Inventing constant names** (`MaterialIcons.github`,
-  `MaterialIcons.folderOpen`, …) — look the name up; use `fileToIcon`
-  when the input is a file name.
-- **Passing paths to `EvIcon`** — it takes an `AssetBytesLoader`
-  constant or resolver result, never a string path.
-- **Using `directoryToIcon` for files or `fileToIcon` for folders** —
-  each resolver has its own fallback icons.
-- **Disposing cache images or "clearing" the cache** — ownership
-  belongs to `EvIconCache`/`EvIcon`; app code does neither.
-- **Expecting tree-shaking** — see bundle-size note above.
+| Symptom | Fix |
+| --- | --- |
+| Icons pop in late | Preload in `main()` (above), not in `initState` |
+| Blank box forever | Check the `FlutterError` load report; failures are not retried |
+| Wrong icon for a file | Matching is name → longest extension → language; check the exact name/extension, case does not matter |
+| Compile error on a constant | Name does not exist — look it up; watch `num_` and `_` rules |
+| App bundle grew ~1.3 MB | Expected: all 1,261 icons always ship; Flutter cannot tree-shake package assets |
 
 ## Attribution
 
-Icons are derived from Material Icon Theme by Material Extensions
-(MIT, © 2025) — see the package's `NOTICE`. Package code is MIT
-(`LICENSE`).
+Icons derived from Material Icon Theme by Material Extensions (MIT,
+© 2025; see package `NOTICE`). Package code MIT (`LICENSE`).

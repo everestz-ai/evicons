@@ -2,8 +2,7 @@ import { basename } from "node:path";
 
 function toFlutterVariableName(iconId: string) {
   const name = iconId.replace(/-/g, "_");
-  // Dart identifiers cannot start with a digit, so prefix those names:
-  // the "3d" icon is referenced as MaterialIcons.num_3d.
+  // Digit-leading ids get a num_ prefix ("3d" -> num_3d).
   return /^\d/.test(name) ? `num_${name}` : name;
 }
 
@@ -51,12 +50,8 @@ import 'package:vector_graphics/vector_graphics.dart';
 
 const _packageName = "evicons";
 
-/// Every Material Icon Theme icon as a typed constant.
-///
-/// Icons are named after their upstream icon id with "-" replaced by
-/// "_"; ids starting with a digit are prefixed with "num_" (so the
-/// "3d" icon is MaterialIcons.num_3d). Display one with EvIcon,
-/// e.g. EvIcon(MaterialIcons.git, size: 18).
+/// All Material Icon Theme icons. Ids map "-"->"_"; digit-leading
+/// ids get a "num_" prefix ("3d" -> MaterialIcons.num_3d).
 abstract final class MaterialIcons {
   ${iconDefinitions.map(toFlutterMaterialIconsItem).join("\n  ")}
 }

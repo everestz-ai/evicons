@@ -3,7 +3,7 @@
 // dart format off
 import 'package:evicons/evicons.dart';
 
-/// Every icon in [MaterialIcons] order, for the example app's grid.
+/// All icons, for the example grid.
 const allIcons = [
   MaterialIcons.git,
   MaterialIcons.github_actions_workflow,

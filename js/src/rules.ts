@@ -38,8 +38,7 @@ ${toFlutterLanguageIdsMap(manifest.languageIds!)}
 `;
 }
 
-// Keys are lowercased so lookups are case-insensitive, as in VS Code; on a
-// clash the first entry wins.
+// Lowercase keys for case-insensitive lookup; first entry wins.
 function toFlutterMap(map: Record<string, string>) {
   const entries = new Map<string, string>();
   for (const [key, value] of Object.entries(map)) {
