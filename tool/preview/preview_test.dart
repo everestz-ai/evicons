@@ -108,32 +108,81 @@ Future<void> _capture(
 }
 
 Widget _filesPreview() {
+  final half = (_files.length + 1) ~/ 2;
   return Scaffold(
     backgroundColor: Colors.black,
-    appBar: AppBar(
-      backgroundColor: Colors.black,
-      title: const Text('evicons'),
-    ),
-    body: ListView(
-      children: [
-        const _Header('Folders'),
-        for (final (name, isExpanded) in _folders)
-          ListTile(
-            leading: EvIcon(
-              directoryToIcon(name, isExpanded: isExpanded),
-              size: 24,
+    body: Padding(
+      padding: const EdgeInsets.fromLTRB(20, 14, 20, 10),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                const _Header('Folders'),
+                for (final (name, isExpanded) in _folders)
+                  _Row(
+                    name,
+                    directoryToIcon(name, isExpanded: isExpanded),
+                  ),
+              ],
             ),
-            title: Text(name),
           ),
-        const _Header('Files'),
-        for (final name in _files)
-          ListTile(
-            leading: EvIcon(fileToIcon(name), size: 24),
-            title: Text(name),
+          const SizedBox(width: 36),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                const _Header('Files'),
+                for (final name in _files.sublist(0, half))
+                  _Row(name, fileToIcon(name)),
+              ],
+            ),
           ),
-      ],
+          const SizedBox(width: 36),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                const _Header(''),
+                for (final name in _files.sublist(half))
+                  _Row(name, fileToIcon(name)),
+              ],
+            ),
+          ),
+        ],
+      ),
     ),
   );
+}
+
+class _Row extends StatelessWidget {
+  const new(this.label, this.icon);
+
+  final String label;
+  final AssetBytesLoader icon;
+
+  @override
+  Widget build(BuildContext context) {
+    return SizedBox(
+      height: 34,
+      child: Row(
+        children: [
+          EvIcon(icon, size: 21),
+          const SizedBox(width: 10),
+          Expanded(
+            child: Text(
+              label,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: const TextStyle(fontSize: 13),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
 }
 
 Widget _iconsPreview() {
@@ -143,15 +192,12 @@ Widget _iconsPreview() {
   ];
   return Scaffold(
     backgroundColor: Colors.black,
-    appBar: AppBar(
-      backgroundColor: Colors.black,
-      title: const Text('evicons — popular icons'),
-    ),
     body: GridView.count(
-      crossAxisCount: 6,
-      padding: const EdgeInsets.all(12),
-      mainAxisSpacing: 10,
-      crossAxisSpacing: 6,
+      crossAxisCount: 9,
+      padding: const EdgeInsets.fromLTRB(16, 14, 16, 12),
+      mainAxisSpacing: 8,
+      crossAxisSpacing: 8,
+      childAspectRatio: 1.45,
       children: tiles,
     ),
   );
@@ -181,7 +227,7 @@ class _Header extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.fromLTRB(16, 16, 16, 4),
+      padding: const EdgeInsets.only(bottom: 6),
       child: Text(
         label,
         style: TextStyle(
@@ -233,13 +279,13 @@ void main() {
     await _capture(
       tester,
       _filesPreview(),
-      const Size(420, 1280),
+      const Size(920, 310),
       '../../doc/preview-files.png',
     );
     await _capture(
       tester,
       _iconsPreview(),
-      const Size(680, 760),
+      const Size(980, 330),
       '../../doc/preview-icons.png',
     );
   });
