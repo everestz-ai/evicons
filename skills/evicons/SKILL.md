@@ -1,12 +1,10 @@
 ---
-name: evicons-using
+name: evicons
 description: >-
   Use when adding or fixing Material Icon Theme file/folder icons in a
   Flutter app with the evicons package: EvIcon, MaterialIcons,
   fileToIcon, directoryToIcon, or EvIconCache preloading.
 ---
-
-# evicons — end-user guide
 
 For app code consuming `evicons` in Flutter. Covers setup, showing
 icons, and the mistakes that cause blank, late, or wrong icons.
