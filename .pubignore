@@ -1,0 +1,20 @@
+# A .pubignore here overrides ./.gitignore for pub publish,
+# so the .gitignore patterns are repeated, plus maintainer-only dirs.
+.dart_tool/
+.packages
+build/
+pubspec.lock
+doc/api/
+.env*
+*.dart.js
+*.info.json
+*.js
+*.js_
+*.js.deps
+*.js.map
+.flutter-plugins
+.flutter-plugins-dependencies
+
+# Maintainer-only: tracked in git/GitHub, not shipped to pub.dev
+js/
+tool/
