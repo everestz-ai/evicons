@@ -1,5 +1,5 @@
 ---
-name: evicons
+name: evicons-overview
 description: >-
   Use when adding or fixing Material Icon Theme file/folder icons in a
   Flutter app with the evicons package: EvIcon, MaterialIcons,
